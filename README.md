@@ -1,38 +1,63 @@
-# Campus Agent Workflow
+# CampusApply — Campus Job Application Assistant
 
-An offline-first job-preparation prototype with evidence-bound materials, explicit review states, and packet-scoped approval safeguards. This public edition uses **fictional identities and postings only**. All portal examples use reserved `.example` / `.invalid` addresses.
+**Turn campus job listings into a ranked shortlist, tailored draft materials, and a clear review queue.**
 
-![Implemented preparation and review flow](docs/architecture.png)
+CampusApply is a local Python assistant for the repetitive parts of a campus job search: consolidating postings, checking role requirements, matching relevant experience, preparing application packets, and tracking what still needs attention. It combines a SQLite workflow with rule-based screening and an optional local language model.
 
-## What is implemented
+This public edition demonstrates the workflow with fictional applicants and postings. It includes the application-preparation engine and form-adapter interfaces; it is not a ready-to-use connection to a real university job board.
 
-- Structured posting import and canonical cross-link deduplication in SQLite.
-- Rule-based eligibility/review checks and deterministic ranking.
-- Approved fact IDs as the only applicant evidence available to material generation; optional local Ollama selection with schema/ID validation and rule fallback.
-- PDF/TXT letter drafts, unanswered-question queues, a local HTML dashboard, and tracked workflow states.
-- Packet hashes, expiring approvals, one-time submission reservations, and receipt validation.
-- Optional browser adapters with isolated form-field and receipt fixtures; browser tests require explicit opt-in.
+## The problem
 
-This is workflow engineering, not a trained ranking model. It does not claim successful applications, autonomous access to protected job boards, or a deployed scheduler.
+Applying for campus jobs involves more than finding a promising title. The same posting may appear through several links, requirements may be incomplete, each application asks different questions, and draft materials need to stay consistent with the applicant's actual experience.
 
-## Offline demonstration
+CampusApply brings those steps into one local workflow. Every job keeps its source information and status, every generated packet records the facts it used, and missing answers remain visible for review.
 
-Python 3.11+; the default demo and unit tests use only the standard library.
+## What it does
+
+| Step | Implemented behavior |
+| --- | --- |
+| Collect the working list | Import structured postings and deduplicate canonical job identities and cross-links in SQLite. |
+| Screen opportunities | Apply role priorities and checks for location, part-time status, deadlines, stated qualifications, and configured work-hour constraints. Uncertain information becomes a review item. |
+| Select relevant experience | Match job text against approved profile facts. Optionally ask a local Ollama model to select from those fact IDs. |
+| Prepare the packet | Assemble a tailored cover letter in TXT/PDF, draft supported answers, and record the evidence used. |
+| Track next actions | Generate a local HTML dashboard with job states, packet details, unanswered questions, and workflow events. |
+| Support controlled form work | Retain field-mapping and submission interfaces with packet-specific approval and receipt checks for separately configured integrations. |
+
+![Posting import, preparation, and review workflow](docs/architecture.png)
+
+## A design choice: verified experience stays in control
+
+The optional language model has a bounded job: choose up to two existing, approved fact IDs and a permitted application focus. Its JSON output is checked against the approved facts and schema; invalid output falls back to deterministic rules.
+
+The cover letter is assembled from those selected facts and templates. This makes the relationship between a job, a claim, and its source inspectable. Resume text can be imported as candidate evidence, but extracted lines are not automatically treated as verified experience.
+
+Application questions have a separate review state. Personal declarations and unresolved answers do not become confirmed just because a draft packet was generated.
+
+## Try the offline demo
+
+Requires **Python 3.11+**. The default demo and unit tests need only the standard library.
+
+From the repository root:
 
 ```bash
-python -m unittest discover -s tests -v
 python demo.py
+python -m unittest discover -s tests -v
 ```
 
-The demo imports the same two fictional postings twice, prepares a synthetic applicant's packet, writes a local dashboard, and asserts that no application is submitted. It blocks socket creation during preparation. Generated files stay under ignored `demo-output/`; remove that directory to start fresh.
+The demo imports the same two fictional postings twice, prepares materials for a synthetic applicant, and writes its results under `demo-output/`. Preparation blocks socket creation, so the example remains local.
 
-- `SYN-001`: office role held in `NEEDS_REVIEW` for unanswered questions and unverified platform permission.
-- `SYN-002`: specialized laboratory role `FILTERED` by the illustrative role policy.
-- One generated letter PDF; two deduplicated jobs; **zero submissions**.
+### What the recorded demo produced
 
-The executed result is preserved in [docs/demo-result.json](docs/demo-result.json). It contains no real applicant or employer record.
+| Output | Result |
+| --- | --- |
+| Unique postings after repeated imports | 2 |
+| Office-role application | 1 draft PDF packet; status `NEEDS_REVIEW` |
+| Specialized laboratory role | `FILTERED` by the illustrative role policy |
+| Submitted applications | 0 |
 
-For the package CLI:
+The review status is part of the demonstration: unanswered questions and unverified portal permission remain visible instead of being silently resolved. See [the recorded output](docs/demo-result.json) and [validation notes](docs/validation.md).
+
+The package CLI also supports importing and preparing the bundled examples:
 
 ```bash
 python -m campus_agent import examples/synthetic-postings.json
@@ -40,35 +65,36 @@ python -m campus_agent run --mode prepare --offline
 python -m campus_agent dashboard
 ```
 
-The bundled `config.toml` disables all retrieval, mailbox, local-model, browser submission, and scheduled execution by default. Profile and state directories are local runtime artifacts, not repository inputs.
+The included configuration disables remote retrieval, mailbox access, the local model, and application submission. The dedicated `demo.py` sets up a complete fictional profile and resume for its demonstration; the import commands alone do not make the example profile ready for submission.
 
-## Approval and browser boundaries
+## Workflow state and submission handling
 
-Prepare can create a draft while leaving a job in review. It cannot certify an applicant's declarations. Cached answers never bypass sensitive-question review. An Apply attempt needs compatible form mapping, separate platform permission, a current approval bound to the exact packet, an explicit run flag, and a verified matching receipt. Uncertain submissions keep their reservation and are not retried automatically.
+SQLite tracks `DISCOVERED`, `FILTERED`, `PREPARED`, `NEEDS_REVIEW`, `SUBMITTED`, and `FAILED` states. Preparing a draft can leave a job in `NEEDS_REVIEW`; creating a file is not equivalent to completing an application.
 
-The public source retains adapter interfaces, but all configured hosts are reserved synthetic addresses. It is **not a working connector to any real university or mailbox**. Real-site adaptation would require its own integration, permission, and validation work. The source's illustrative region, role, and 20-hour checks are demo policy choices, not a general eligibility system.
+The form path binds approval to a hash of the current packet, uses expiring approvals and a one-time submission reservation, and requires a matching receipt before recording `SUBMITTED`. If a click may have happened but its outcome is uncertain, the reservation remains for review instead of triggering an automatic retry.
 
-To run the optional intercepted browser fixtures on a machine with Chrome and Playwright:
+These mechanisms are implemented in the source. A real portal still needs its own permitted integration, field mapping, and validation; the public configuration uses reserved `.example` and `.invalid` hosts.
+
+## What has been verified
+
+The repository records **17 passing standard-library tests** and **4 optional browser tests skipped** on December 8, 2026. The checks cover deduplication, incomplete postings, screening/review logic, approved facts, invalid model output, packet changes, approval expiry, submission reservations, and receipt uniqueness.
+
+Optional intercepted browser fixtures can be run on a machine with Chrome and Playwright:
 
 ```bash
 python -m pip install -r requirements-browser.txt
 RUN_BROWSER_TESTS=1 python -m unittest discover -s tests -p test_browser.py -v
 ```
 
-These fixtures fulfill/abort every browser request locally. They do not interact with a real employer. Optional resume import and Gmail adapter dependencies are listed separately in `requirements-optional.txt`; they are not needed or enabled for the offline demo.
+Those fixtures intercept browser traffic locally. Live Ollama output, mailbox authorization, actual job-board compatibility, application submission, and scheduler installation were not validated for this public release. The source includes adapter and macOS scheduling helpers, but the recorded result is an offline preparation workflow.
 
-## Verification and remaining work
+## Explore the code
 
-On 2026-12-08, **17 standard-library unit tests passed**; **4 optional browser tests were not executed**. The offline demonstration completed with two deduplicated jobs, one generated PDF packet, and zero submissions. See [docs/validation.md](docs/validation.md).
+- [`sources.py`](campus_agent/sources.py): posting normalization, parsers, and source-adapter interfaces.
+- [`match.py`](campus_agent/match.py): screening, fact selection, and application-question handling.
+- [`materials.py`](campus_agent/materials.py): resume candidate extraction, TXT/PDF generation, and packet hashes.
+- [`store.py`](campus_agent/store.py): job identities, states, approvals, reservations, and receipts.
+- [`forms.py`](campus_agent/forms.py): field mapping and browser form boundaries.
+- [`dashboard.py`](campus_agent/dashboard.py) and [`cli.py`](campus_agent/cli.py): local review interface and workflow commands.
 
-The tests cover canonical deduplication, incomplete postings, date/hour review, fact whitelists, invalid LLM output, mail-link parsing with fixtures, parser boundaries, draft behavior, packet changes, expired approvals, duplicate reservations, and receipt uniqueness. They do not establish current real-site compatibility. No live Ollama or Gmail integration, actual application submission, or scheduler installation was performed for this export.
-
-## Layout and public-data boundary
-
-- `campus_agent/`: workflow implementation.
-- `examples/`: newly authored synthetic profile/postings.
-- `tests/`: synthetic unit and opt-in browser fixtures.
-- `demo.py`: no-network end-to-end preparation demonstration.
-- `docs/`: actual verification counters and implementation flow.
-
-Do not commit personal profiles, resumes, mail, OAuth files, databases, generated applications, or run state. `.gitignore` excludes those runtime locations and common secret formats. See [SOURCE_NOTICE.md](SOURCE_NOTICE.md) for provenance.
+The included eligibility rules reflect the original project's specific campus-office/IT use case; they are illustrative policy, not a universal eligibility checker. Personal profiles, resumes, credentials, databases, and generated packets belong in local ignored paths. [SOURCE_NOTICE.md](SOURCE_NOTICE.md) describes the public adaptation and its design references. No repository-wide license has been assigned.
