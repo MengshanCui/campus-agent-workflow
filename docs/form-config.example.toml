@@ -1,0 +1,42 @@
+# Illustrative configuration only. Use the published permission and verified field labels for a real platform.
+[forms.manual]
+host = "campus-form.example"
+url_pattern = 'https://campus-form\.example/jobs/\d+/apply'
+form_selector = "#application"
+posting_selector = "#job"
+posting_attribute = "data-posting-number"
+allow_prefill = false
+policy_evidence = ""
+allow_submit = false
+submission_policy_evidence = ""
+submit_pattern = 'https://campus-form\.example/applications'
+submit_selector = 'button[type="submit"]'
+receipt_path_pattern = '/receipts/\w+'
+receipt_selector = "#receipt"
+receipt_regex = 'Application received (?P<receipt>[A-Z0-9]+)'
+receipt_job_attribute = "data-posting-number"
+
+[forms.manual.controls.first_name]
+key = "first_name"
+label = "First name"
+type = "text"
+
+[forms.manual.controls.university]
+key = "school"
+label = "University"
+type = "text"
+
+[forms.manual.controls.previous_employer]
+key = "experience.faithia.employer"
+label = "Previous employer"
+type = "text"
+
+[forms.manual.controls.resume]
+key = "resume"
+label = "Resume"
+type = "file"
+
+[forms.manual.controls.cover_letter]
+key = "cover_letter"
+label = "Cover letter"
+type = "file"

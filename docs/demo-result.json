@@ -1,0 +1,12 @@
+{
+  "synthetic": true,
+  "postings": 2,
+  "duplicate_imports_added": 0,
+  "statuses": {
+    "SYN-001": "NEEDS_REVIEW",
+    "SYN-002": "FILTERED"
+  },
+  "submitted": 0,
+  "pdf_packets": 1,
+  "network_calls_allowed": false
+}

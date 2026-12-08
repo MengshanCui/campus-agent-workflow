@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="650" viewBox="0 0 1060 650" role="img" aria-labelledby="title desc">
+<title id="title">Evidence-bound campus workflow</title>
+<desc id="desc">Fictional postings and applicant details; every external integration is disabled by default.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#47718a" stroke-width="1.6"/></marker></defs>
+<rect width="1060" height="650" rx="20" fill="#f5f8fb"/>
+<text x="54" y="65" font-family="sans-serif" font-size="30" font-weight="700" fill="#142d42">Evidence-bound campus workflow</text>
+<text x="54" y="98" font-family="sans-serif" font-size="16" fill="#456176">Fictional postings and applicant details; every external integration is disabled by default.</text>
+<rect x="54" y="148" width="294" height="142" rx="13" fill="white" stroke="#cbd9e4" stroke-width="2"/>
+<text x="74" y="182" font-family="sans-serif" font-size="18" font-weight="700" fill="#163e5c">1. Synthetic inputs</text>
+<text x="74" y="214" font-family="sans-serif" font-size="15" fill="#456176">Structured job fixtures</text>
+<text x="74" y="237" font-family="sans-serif" font-size="15" fill="#456176">Approved applicant fact IDs</text>
+<text x="74" y="260" font-family="sans-serif" font-size="15" fill="#456176">Reserved .example hosts</text>
+<path d="M352 218 L377 218" stroke="#47718a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="383" y="148" width="294" height="142" rx="13" fill="white" stroke="#cbd9e4" stroke-width="2"/>
+<text x="403" y="182" font-family="sans-serif" font-size="18" font-weight="700" fill="#163e5c">2. Canonical store</text>
+<text x="403" y="214" font-family="sans-serif" font-size="15" fill="#456176">Normalize posting identity</text>
+<text x="403" y="237" font-family="sans-serif" font-size="15" fill="#456176">Deduplicate cross-links</text>
+<text x="403" y="260" font-family="sans-serif" font-size="15" fill="#456176">Track SQLite state</text>
+<path d="M681 218 L706 218" stroke="#47718a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="712" y="148" width="294" height="142" rx="13" fill="white" stroke="#cbd9e4" stroke-width="2"/>
+<text x="732" y="182" font-family="sans-serif" font-size="18" font-weight="700" fill="#163e5c">3. Eligibility review</text>
+<text x="732" y="214" font-family="sans-serif" font-size="15" fill="#456176">Role / hours / date rules</text>
+<text x="732" y="237" font-family="sans-serif" font-size="15" fill="#456176">Uncertain facts stay pending</text>
+<text x="732" y="260" font-family="sans-serif" font-size="15" fill="#456176">No learned ranking model</text>
+<rect x="54" y="338" width="294" height="142" rx="13" fill="white" stroke="#cbd9e4" stroke-width="2"/>
+<text x="74" y="372" font-family="sans-serif" font-size="18" font-weight="700" fill="#163e5c">4. Grounded preparation</text>
+<text x="74" y="404" font-family="sans-serif" font-size="15" fill="#456176">Rule-based fact selection</text>
+<text x="74" y="427" font-family="sans-serif" font-size="15" fill="#456176">Optional local-model interface</text>
+<text x="74" y="450" font-family="sans-serif" font-size="15" fill="#456176">Generate PDF + questions</text>
+<path d="M352 408 L377 408" stroke="#47718a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="383" y="338" width="294" height="142" rx="13" fill="white" stroke="#cbd9e4" stroke-width="2"/>
+<text x="403" y="372" font-family="sans-serif" font-size="18" font-weight="700" fill="#163e5c">5. Packet-bound controls</text>
+<text x="403" y="404" font-family="sans-serif" font-size="15" fill="#456176">Hash material snapshots</text>
+<text x="403" y="427" font-family="sans-serif" font-size="15" fill="#456176">Expiring approval scope</text>
+<text x="403" y="450" font-family="sans-serif" font-size="15" fill="#456176">Single submission reservation</text>
+<path d="M681 408 L706 408" stroke="#47718a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="712" y="338" width="294" height="142" rx="13" fill="white" stroke="#cbd9e4" stroke-width="2"/>
+<text x="732" y="372" font-family="sans-serif" font-size="18" font-weight="700" fill="#163e5c">6. Review outcome</text>
+<text x="732" y="404" font-family="sans-serif" font-size="15" fill="#456176">NEEDS_REVIEW or FILTERED</text>
+<text x="732" y="427" font-family="sans-serif" font-size="15" fill="#456176">Human review remains visible</text>
+<text x="732" y="450" font-family="sans-serif" font-size="15" fill="#456176">Demo: zero submissions</text>
+<path d="M855 296 L855 317 L202 317 L202 330" stroke="#47718a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="54" y="582" font-family="sans-serif" font-size="15" fill="#456176">Browser and receipt adapters are fixture interfaces; real-site integration was not validated.</text>
+<text x="54" y="610" font-family="sans-serif" font-size="14" fill="#6b8394">Implementation flow · synthetic public demonstration · no performance claim</text>
+</svg>

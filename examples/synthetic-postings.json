@@ -1,0 +1,60 @@
+[
+  {
+    "source": "rocs",
+    "url": "https://jobs.campus.example/postings/900001",
+    "application_url": "https://jobs.campus.example/postings/900001/pre_apply",
+    "number": "SYN-001",
+    "title": "Student Administrative Assistant",
+    "department": "Example Registrar Office",
+    "location": "New Brunswick (synthetic campus fixture)",
+    "description": "Assist the registrar office with data entry, weekly spreadsheets, and office records. This entire posting is fictional.",
+    "requirements": "Enrolled student. Basic spreadsheet and data entry skills.",
+    "preferred": "Master's preferred.",
+    "hours": "10\u201315 hours per week",
+    "hourly_pay": "",
+    "part_time": true,
+    "on_campus": true,
+    "open": true,
+    "documents": [
+      "Resume",
+      "Cover Letter"
+    ],
+    "questions": [
+      {
+        "text": "Are you available for this schedule?",
+        "choices": [
+          "Yes",
+          "No"
+        ],
+        "required": true
+      },
+      {
+        "text": "I certify this application is accurate.",
+        "choices": [
+          "Yes",
+          "No"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "source": "rocs",
+    "url": "https://jobs.campus.example/postings/900002",
+    "application_url": "https://jobs.campus.example/postings/900002/pre_apply",
+    "number": "SYN-002",
+    "title": "Student Laboratory Assistant",
+    "department": "Example Laboratory",
+    "location": "Piscataway (synthetic campus fixture)",
+    "description": "Fictional role requiring wet-lab work, cell culture and animal handling.",
+    "requirements": "Prior cell culture experience required.",
+    "hours": "15\u201320 hours per week",
+    "part_time": true,
+    "on_campus": true,
+    "open": true,
+    "documents": [
+      "Resume"
+    ],
+    "questions": []
+  }
+]

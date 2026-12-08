@@ -1,0 +1,27 @@
+# Synthetic, offline-first public demo. No real accounts or employers.
+mode = "prepare"
+state_dir = "state"
+profile = "examples/profile.example.json"
+inbox = "private/postings"
+mail_inbox = "private/alerts"
+max_scan = 20
+
+[rocs]
+enabled = false
+policy_evidence = ""
+search_urls = ["https://jobs.campus.example/postings/search"]
+
+[oit]
+enabled = false
+
+[gmail]
+enabled = false
+
+[llm]
+enabled = false
+endpoint = "http://127.0.0.1:11434/api/chat"
+model = "local-model-not-bundled"
+
+[apply]
+enabled = false
+run_approved_automatically = false

@@ -1,0 +1,35 @@
+{
+  "confirmed": false,
+  "fields": {
+    "first_name": "Taylor",
+    "last_name": "Example",
+    "email": "taylor@example.invalid"
+  },
+  "eligibility": {
+    "school": "Example University",
+    "major": "Computer Science",
+    "graduate": false,
+    "graduation": "May 2030",
+    "federal_work_study": false,
+    "weekly_other_campus_hours": null,
+    "hours_as_of": null
+  },
+  "facts": [
+    {
+      "id": "office",
+      "text": "In a fictional campus office, I maintained weekly spreadsheets.",
+      "source": "synthetic demo fixture; no real applicant",
+      "verified": true,
+      "tags": [
+        "office",
+        "records",
+        "data"
+      ]
+    }
+  ],
+  "approved_qualifications": {},
+  "approved_answers": {},
+  "resume_file": "",
+  "resume_sha256": "",
+  "resume_source": ""
+}
